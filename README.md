@@ -33,6 +33,12 @@ La clave pedagógica: **tenemos etiqueta, pero el clustering NO la usa**. La res
 - Carga, EDA y detección de nulos encubiertos (el valor `'?'`) y de columnas constantes (`veil-type`).
 - Imputación con la moda y **One-Hot Encoding** (`OneHotEncoder`), aprendidos solo con entrenamiento.
 - **PCA** y **t-SNE** para visualizar un dataset de >100 dimensiones en 2D.
+- En PCA hablamos de **componentes PCA conservadas**: nuevas variables que combinan
+  las 115 columnas one-hot, no columnas originales seleccionadas. Dos componentes
+  dan dos dimensiones; diez dan diez, aunque solo dibujemos las dos primeras.
+  Los ejes representan componentes y las coordenadas son los valores de cada seta
+  en esos ejes. La variación retenida por diez componentes no es la del gráfico 2D
+  ni un porcentaje de aciertos.
 - **Random Forest** como *línea base supervisada* (¿cuánta información hay realmente?) y estudio de cuántas componentes PCA bastan para mantener la precisión.
 - **Clustering**: K-Means (codo + *silhouette*), Aglomerativo (con **dendrograma**), GMM y DBSCAN.
 - Estudio de **DBSCAN**: representación, radio y distancia (euclídea vs **Jaccard**), sin presuponer un ganador.

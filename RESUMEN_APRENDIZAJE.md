@@ -170,7 +170,11 @@ segunda implementación de la limpieza.
 - Fuente del cálculo: celda PCA del notebook. Se ajusta `PCA(n_components=2,
   svd_solver='full')` únicamente con los 115 atributos numéricos de las 5.443 filas
   de entrenamiento, sin etiquetas ni test. Se conservan los índices de cada fila.
-- El objetivo es dibujar cada seta en dos coordenadas que combinan los atributos.
+- El objetivo es representar cada seta mediante dos componentes PCA conservadas,
+  nuevas variables que combinan las 115 columnas one-hot, no columnas originales
+  seleccionadas. Los ejes representan componentes y las coordenadas son los valores
+  de cada seta en esos ejes. Diez componentes dan diez dimensiones; mostrar solo
+  las dos primeras no muestra toda la variación retenida por las diez.
   No se está clasificando ni buscando clusters. Los colores representan las
   categorías reales y se añaden después de calcular las coordenadas.
 - La tabla y los ejes del notebook se generan desde `pca.explained_variance_ratio_`:
@@ -184,6 +188,13 @@ segunda implementación de la limpieza.
   No se ha comparado esta representación con otras formas de preparar los datos.
 
 ### Verificar PCA
+
+Revisión solo del texto (sin ejecutar modelos): en `feat/mushrooms-eda`, abrir
+**PCA** del notebook y el apartado de setas del README. Comprobar que las dos
+componentes son variables derivadas de las 115 columnas, no columnas seleccionadas,
+y que diez componentes no equivalen a dos dimensiones. Los ejes representan
+componentes; las coordenadas son valores de cada seta. Esta lectura no modifica
+archivos ni reevalúa test. Si hay contradicciones, comunicar la frase antes de seguir.
 
 1. Usar la misma rama y los requisitos de la preparación. Desde la terminal de
    VS Code, en la carpeta del proyecto, ejecutar:

@@ -1,5 +1,15 @@
 # Registro del proyecto
 
+## 2026-11-26 — Claridad de la explicación de PCA
+
+- Revisión documental de notebook, README y guía: componentes como nuevas
+  variables, distinción entre ejes y valores de cada seta, y entre diez dimensiones
+  del modelo y dos del gráfico. No se cambian conclusiones ni resultados.
+- Comprobación con huellas SHA-256 antes/después de todas las celdas de código,
+  incluidas sus salidas: sin cambios; notebook válido. Sin entrenamiento ni nueva
+  evaluación de test. Procedimiento de lectura añadido a la guía.
+- Asistencia de IA en la revisión; cambios locales sin commit ni publicación.
+
 ## 2026-11-26 — Preparación local
 
 - Objetivo: preparar los dos notebooks obligatorios para la entrega indicada por
