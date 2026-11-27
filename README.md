@@ -6,8 +6,7 @@
 [@davidlafuentem](https://github.com/davidlafuentem).
 
 Trabajo desarrollado con **asistencia de inteligencia artificial mediante OpenCode**
-en código, documentación, explicaciones, análisis y comprobaciones. Esta colaboración
-no acredita por sí sola comprensión independiente ni experiencia de producción.
+en código, documentación, explicaciones, análisis y comprobaciones.
 
 **Material de partida:** taller de
 [Factoria F5](https://github.com/Factoria-F5-madrid/IA-Project-Unsupervised-ML)
