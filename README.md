@@ -1,8 +1,28 @@
 # 🧠 Taller de Aprendizaje Automático **No Supervisado**
 
+## Autoría y uso de IA
+
+**Autor de los estudios, análisis y adaptación:** David Lafuente —
+[@davidlafuentem](https://github.com/davidlafuentem).
+
+Trabajo desarrollado con **asistencia de inteligencia artificial mediante OpenCode**
+en código, documentación, explicaciones, análisis y comprobaciones. Esta colaboración
+no acredita por sí sola comprensión independiente ni experiencia de producción.
+
+**Material de partida:** taller de
+[Factoria F5](https://github.com/Factoria-F5-madrid/IA-Project-Unsupervised-ML)
+y sus autores originales. Se conserva su historial y se distingue la plantilla
+docente de los estudios completados en este repositorio. Los datasets mantienen
+las fuentes enlazadas en cada apartado; no se les atribuye autoría propia.
+El repositorio docente no declara una licencia; esta adaptación no añade una
+licencia propia sobre el material ajeno ni presume permisos de redistribución
+distintos de los que concedan sus titulares. Consultar las condiciones de cada fuente.
+
 ## Estado de la entrega
 
-- **Desarrollo de tarjetas:** `feat/creditcard-study`, desde `fd77987` (entorno común).
+- **Versión conjunta:** ambos estudios reunidos para `main`, desde las ramas
+  `feat/mushrooms-eda` (`14aabd5`) y `feat/creditcard-study` (`5df5e1e`),
+  con entorno común `fd77987`. No existe rama `dev` en el repositorio de origen.
 - **Tarjetas:** carga, separación, análisis exploratorio, preparación y PCA completados
   y comprobados; comparación K-Means y diagnóstico de semillas/remuestras con
   validación realizados; comparación con Ward/GMM y dendrograma completados.
@@ -11,12 +31,13 @@
   y preguntas de negocio. Se eligió explícitamente log/PCA/K-Means como referencia
   educativa y se comprobó en test sin reajuste. Estudio educativo cerrado con
   limitaciones, sin modelo operativo promovido ni más variantes.
-- **Setas:** estudio terminado guardado por separado en `feat/mushrooms-eda`,
-  commit `14aabd5` (estudio en `81a130d` y aclaración documental posterior).
-  El notebook de setas de esta entrega de tarjetas es la plantilla
-  heredada, no la versión terminada; no se mezclan sus resultados con tarjetas.
+- **Setas:** se incluye el notebook terminado, sus verificadores, pruebas,
+  conclusiones y guía. Los resultados de cada dataset permanecen diferenciados.
 - Guía de revisión: [Resumen de aprendizaje](RESUMEN_APRENDIZAJE.md).
-  Seguimiento de tarjetas: [Registro del proyecto](PROJECT_LOG.md).
+  Seguimiento de ambos estudios: [Registro del proyecto](PROJECT_LOG.md).
+- Lectura por caso: [guía de setas](RESUMEN_APRENDIZAJE.md#guia-setas) y
+  [guía de tarjetas](RESUMEN_APRENDIZAJE.md#guia-tarjetas).
+- Entrega conjunta: [procedimiento de verificación](RESUMEN_APRENDIZAJE.md#verificar-la-entrega-conjunta).
 - Explicación didáctica: [qué hemos aprendido, criterios y utilidad de negocio](RESUMEN_APRENDIZAJE.md#lectura-didáctica-de-los-resultados).
 - Cierre: [patrones observados, límites y comprobaciones](RESUMEN_APRENDIZAJE.md#cierre-interpretativo-y-verificación).
 - Comprobación final: [resultados de test y revisión sin reevaluarlo](RESUMEN_APRENDIZAJE.md#comprobación-final-en-test-y-reproducción-controlada).
@@ -31,10 +52,11 @@ La novedad de esta versión es que el taller se divide en **dos notebooks comple
 
 | Notebook | Dataset | Tipo de datos | ¿Hay etiqueta? |
 |---|---|---|---|
-| [`workshop-clustering-Mushrooms.ipynb`](workshop-clustering-Mushrooms.ipynb) | [`data/mushrooms.csv`](data/mushrooms.csv) | Categóricos | Sí — `class` (solo para **validar**) |
+| [`workshop-clustering-Mushrooms.ipynb`](workshop-clustering-Mushrooms.ipynb) | [`data/mushrooms.csv`](data/mushrooms.csv) | Categóricos | Sí — `class`, fuera del clustering; objetivo de la línea base supervisada |
 | [`workshop-clustering-creditcard.ipynb`](workshop-clustering-creditcard.ipynb) | [`data/credit_card.csv`](data/credit_card.csv) | Numéricos | No — segmentación **de verdad** |
 
-> Hay que entregar **los dos notebooks**. No son independientes: la Parte 2 da por sabido lo aprendido en la Parte 1.
+> Se incluyen **los dos notebooks completados**. La Parte 2 reutiliza conceptos
+> explicados en la Parte 1, pero cada estudio tiene datos, preparación y resultados propios.
 
 ---
 
@@ -49,13 +71,77 @@ La clave pedagógica: **tenemos etiqueta, pero el clustering NO la usa**. La res
 
 **Qué se trabaja:**
 - Carga, EDA y detección de nulos encubiertos (el valor `'?'`) y de columnas constantes (`veil-type`).
-- Imputación con la moda y **One-Hot Encoding** (`pd.get_dummies`).
+- Imputación con la moda y **One-Hot Encoding** (`OneHotEncoder`), aprendidos solo con entrenamiento.
 - **PCA** y **t-SNE** para visualizar un dataset de >100 dimensiones en 2D.
+- En PCA hablamos de **componentes PCA conservadas**: nuevas variables que combinan
+  las 115 columnas one-hot, no columnas originales seleccionadas. Dos componentes
+  dan dos dimensiones; diez dan diez, aunque solo dibujemos las dos primeras.
+  Los ejes representan componentes y las coordenadas son los valores de cada seta
+  en esos ejes. La variación retenida por diez componentes no es la del gráfico 2D
+  ni un porcentaje de aciertos.
 - **Random Forest** como *línea base supervisada* (¿cuánta información hay realmente?) y estudio de cuántas componentes PCA bastan para mantener la precisión.
 - **Clustering**: K-Means (codo + *silhouette*), Aglomerativo (con **dendrograma**), GMM y DBSCAN.
-- Lección con **DBSCAN**: con datos categóricos one-hot, la **distancia importa** (euclídea vs **Jaccard**).
+- Estudio de **DBSCAN**: representación, radio y distancia (euclídea vs **Jaccard**), sin presuponer un ganador.
 - Validación con etiqueta: **Adjusted Rand Index (ARI)** y **NMI**.
 - **Isolation Forest** para detección de anomalías.
+
+### Conclusiones verificadas del estudio de setas
+
+**Modelo elegido para clasificar: Random Forest**, con 100 árboles, semilla 42 y
+115 columnas one-hot, sin PCA. Su configuración se fijó antes de consultar test y
+no se cambió para mejorar ese resultado. Entrenó con 5.443 filas.
+
+Resultados guardados sobre las **2.681 filas de test**:
+
+| Categoría real | Filas | Precision | Recall |
+|---|---:|---:|---:|
+| Comestible | 1.378 | 100 % | 100 % |
+| Venenosa | 1.303 | 100 % | 100 % |
+
+Exactitud de test: **100 %**. No se observaron venenosas reales predichas como
+comestibles ni comestibles reales predichas como venenosas. Precision mide qué
+proporción de las predicciones de una categoría corresponde realmente a ella;
+recall, qué proporción de las filas reales de esa categoría se recupera.
+
+**Diagnóstico de sobreajuste:** cinco divisiones internas de las 5.443 filas de
+entrenamiento, con imputación y codificación ajustadas dentro de cada ronda,
+obtienen 100 % de exactitud tanto en aprendizaje como en validación. No aparece
+brecha en esas divisiones. No hay duplicados exactos de atributos cruzados ni
+columnas idénticas a la etiqueta. Un control negativo único, con las etiquetas
+del aprendizaje desordenadas, baja al **49,49 %** en la primera validación, frente
+al 51,97 % de la referencia mayoritaria. Este diagnóstico no vuelve a evaluar test.
+
+Los métodos no supervisados aportan otra información:
+- **K-Means:** nueve grupos tiene la mayor silhouette entre 2 y 16 en PCA 10 y en
+  one-hot 115. Eso no convierte los grupos en categorías seguras de comestibilidad.
+- **Ward y GMM:** Ward ofrece separación interna parecida a K-Means; GMM no mejora
+  esas métricas con la configuración examinada. No se hizo optimización equivalente
+  de todos los algoritmos ni se declara un ganador universal.
+- **DBSCAN:** ciertos radios sobre la muestra de 2.000 filas producen 14 grupos
+  y 79 filas de ruido. Euclídea y Jaccard sobre one-hot dan las mismas particiones
+  con radios correspondientes, aunque cambien sus silhouette. No se confirma que
+  esos grupos sean las islas de t-SNE.
+- **Isolation Forest:** señala 109 filas con un umbral exploratorio del 2 %;
+  105 son realmente comestibles y cuatro venenosas. Rareza no equivale a peligro.
+
+**Alternativa descartada:** se retiró el sistema híbrido porque no mejoró la
+exactitud del mismo clasificador en validación interna y dejó 426 de 1.361 filas
+para revisión. No se mantiene su código ni se presenta como mejora del modelo.
+La decisión y evidencia histórica permanecen en el registro del proyecto.
+
+**Alcance de la conclusión:** Random Forest es el modelo elegido para predecir las
+categorías conocidas de este estudio, no el «ganador del clustering». No se compara
+exactitud con ARI o silhouette. El EDA observó el dataset completo; la validación
+interna y el test pertenecen al mismo conjunto de origen. No hay evaluación externa,
+por especies independientes ni auditoría completa de todas las fugas posibles.
+**Un 100 % observado no garantiza aciertos futuros ni autoriza a decidir qué setas consumir.**
+
+Las salidas del [notebook de setas](workshop-clustering-Mushrooms.ipynb) son la fuente
+de las métricas. El cálculo de validación se comparte con las pruebas en
+[`scripts/mushroom_validation.py`](scripts/mushroom_validation.py).
+Procedimiento: [verificar el diagnóstico y las conclusiones](RESUMEN_APRENDIZAJE.md#verificar-el-diagnóstico-y-las-conclusiones).
+El estudio de tarjetas también está completado y se describe a continuación;
+estas conclusiones corresponden únicamente a setas.
 
 ---
 
@@ -85,7 +171,11 @@ ni riesgo financiero sin referencias adicionales.
 - **Interpretación de perfiles**: nombres basados en comportamientos observados, sin atribuir fraude, impago o rentabilidad no medidos. Las estrategias comerciales serán propuestas, no beneficios demostrados.
 - **Isolation Forest** para detectar clientes atípicos.
 
-### Comprobado hasta ahora en tarjetas
+### Evidencia del desarrollo de tarjetas
+
+Los puntos siguientes conservan el recorrido experimental. Las decisiones y
+resultados finales están en **Comprobación final: referencia fijada, sin reajuste**;
+los pendientes durante etapas iniciales no significan que el estudio siga abierto.
 
 - 8.950 filas, 17 atributos numéricos e identificadores únicos.
 - Separación con semilla 42: 6.265 filas de entrenamiento, 1.342 de validación y
@@ -119,7 +209,7 @@ ni riesgo financiero sin referencias adicionales.
   apenas cambian las asignaciones frente a la base 42. En tres remuestras del 80 %
   del entrenamiento, reaprendiendo la preparación, una cambia mucho los grupos
   (ARI 0,1024 en atributos y 0,1045 en PCA). No se declara robusta la segmentación
-  ni se oculta esa remuestra. Test permanece reservado; la causa requiere diagnóstico.
+  ni se oculta esa remuestra. Test permaneció reservado durante ese diagnóstico.
 - Control de preparación: con las mismas remuestras y preparación fija, la muestra
   21 sigue dando ARI cercano a 0,10 frente al modelo base. Preparación fija y
   recalculada producen particiones parecidas entre sí en esa muestra (ARI 0,9898
@@ -234,7 +324,7 @@ Cierre: [verificar distribuciones y conclusiones](RESUMEN_APRENDIZAJE.md#cierre-
 | Preprocesado clave | One-Hot Encoding | Escalado / imputación |
 | Etiqueta | Sí; no entra en clustering y sí en la línea base supervisada | **No** |
 | Cómo se valida | ARI / NMI (vs etiqueta) | Métricas internas + interpretabilidad |
-| Estructura | Consultar resultados en la rama de setas | Perfiles exploratorios dependientes de preparación; límites de estabilidad documentados |
+| Estructura | Subgrupos y solapamientos según la representación | Perfiles exploratorios dependientes de preparación; límites de estabilidad documentados |
 | Distancia | Depende de representación y radio; no se presume superioridad | Euclídea examinada en espacios originales preparados y reducidos; no implica superioridad universal |
 
 **Conclusión transversal:** no hay un algoritmo ni una métrica que gane siempre. El acierto está en elegir el preprocesado, la distancia y la forma de validar **según el tipo de datos y el problema**.
@@ -276,9 +366,20 @@ Se evaluarán las siguientes competencias **en ambos notebooks**:
 
 ## 🚀 Cómo empezar
 
-1. Clona el repositorio.
+1. Clona la versión conjunta:
+   ```bash
+   git clone https://github.com/davidlafuentem/unsupervised-ml-mushrooms-creditcards.git
+   cd unsupervised-ml-mushrooms-creditcards
+   uv sync --locked --python 3.12
+   ```
+   Requiere Git y `uv`. Descarga código y dependencias y crea `.venv` local;
+   no publica cambios ni ejecuta notebooks. Python usado en el estudio: 3.12.11.
 2. Los datasets están en la carpeta [`data/`](data/) (`data/mushrooms.csv` y `data/credit_card.csv`); al leerlos usa esa ruta, p. ej. `pd.read_csv("data/mushrooms.csv")`.
-3. Abre cada notebook (Jupyter / VS Code) y **completa las celdas marcadas con comentarios** (`# ...`). Las celdas traen pistas, no la solución.
-4. Empieza por la **Parte 1 (setas)** y luego haz la **Parte 2 (tarjetas)**.
+3. Abre los notebooks en VS Code con el kernel `.venv/bin/python`, o inicia
+   JupyterLab con `uv run --locked jupyter lab` (servidor local).
+   Puedes leer sus salidas guardadas sin ejecutar nada.
+4. Sigue la [verificación conjunta](RESUMEN_APRENDIZAJE.md#verificar-la-entrega-conjunta)
+   para reproducir desarrollo. **No uses «Ejecutar todo» como comprobación habitual:**
+   también reevaluaría test. Las extensiones opcionales no se presentan como completadas.
 
 > 💡 Cada notebook termina con una sección **«Para ir más allá»** con extensiones opcionales (UMAP, HDBSCAN, reglas de asociación, ingeniería de KPIs…) para quien quiera profundizar.
